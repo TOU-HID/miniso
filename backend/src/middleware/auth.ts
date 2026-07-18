@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { ApiError } from '../utils/ApiError';
-import { verifyAccessToken } from '../modules/auth/tokens';
+import { ApiError } from '@/utils/ApiError';
+import { verifyAccessToken } from '@/modules/auth/tokens';
 
 export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
   const header = req.headers.authorization;

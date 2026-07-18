@@ -1,9 +1,9 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { AppStackParamList } from './types';
-import { FeedScreen } from '../../features/feed/screens/FeedScreen';
-import { CreatePostScreen } from '../../features/posts/screens/CreatePostScreen';
-import { PostDetailScreen } from '../../features/posts/screens/PostDetailScreen';
+import { AppStackParamList } from '@/shared/navigation/types';
+import { FeedScreen } from '@/features/feed/screens/FeedScreen';
+import { CreatePostScreen } from '@/features/posts/screens/CreatePostScreen';
+import { PostDetailScreen } from '@/features/posts/screens/PostDetailScreen';
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 

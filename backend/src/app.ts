@@ -3,12 +3,12 @@ import express, { Express } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import { env } from './config/env';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler';
-import authRoutes from './modules/auth/routes';
-import postsRoutes from './modules/posts/routes';
-import likesRoutes from './modules/likes/routes';
-import commentsRoutes from './modules/comments/routes';
+import { env } from '@/config/env';
+import { errorHandler, notFoundHandler } from '@/middleware/errorHandler';
+import authRoutes from '@/modules/auth/routes';
+import postsRoutes from '@/modules/posts/routes';
+import likesRoutes from '@/modules/likes/routes';
+import commentsRoutes from '@/modules/comments/routes';
 
 export function createApp(): Express {
   const app = express();

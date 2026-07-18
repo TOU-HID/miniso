@@ -5,7 +5,7 @@ import {
   radius,
   spacing,
   typography,
-} from '../../../shared/theme/theme';
+} from '@/shared/theme/theme';
 
 interface UsernameFilterBarProps {
   value: string;

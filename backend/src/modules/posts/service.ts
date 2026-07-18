@@ -1,11 +1,11 @@
 import { Types } from 'mongoose';
-import { Post } from '../../models/Post';
-import { Like } from '../../models/Like';
-import { Comment } from '../../models/Comment';
-import { User } from '../../models/User';
-import { ApiError } from '../../utils/ApiError';
-import { escapeRegExp } from '../../utils/regex';
-import { CreatePostInput, ListPostsQuery } from './schema';
+import { Post } from '@/models/Post';
+import { Like } from '@/models/Like';
+import { Comment } from '@/models/Comment';
+import { User } from '@/models/User';
+import { ApiError } from '@/utils/ApiError';
+import { escapeRegExp } from '@/utils/regex';
+import { CreatePostInput, ListPostsQuery } from '@/modules/posts/schema';
 
 export interface PostDTO {
   id: string;

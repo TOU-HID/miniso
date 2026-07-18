@@ -1,5 +1,5 @@
 import { InfiniteData, QueryClient } from '@tanstack/react-query';
-import { PaginatedPosts, Post } from './types';
+import { PaginatedPosts, Post } from '@/features/feed/types';
 
 type FeedData = InfiniteData<PaginatedPosts>;
 

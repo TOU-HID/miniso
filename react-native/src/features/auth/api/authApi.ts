@@ -1,6 +1,6 @@
-import { apiClient } from '../../../shared/api/client';
-import { ApiSuccess } from '../../../shared/api/types';
-import { AuthSession } from '../types';
+import { apiClient } from '@/shared/api/client';
+import { ApiSuccess } from '@/shared/api/types';
+import { AuthSession } from '@/features/auth/types';
 
 export interface SignupInput {
   username: string;

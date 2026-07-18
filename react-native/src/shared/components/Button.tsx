@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
-import { GlassSurface } from './GlassSurface';
-import { colors, radius, shadow, typography } from '../theme/theme';
+import { GlassSurface } from '@/shared/components/GlassSurface';
+import { colors, radius, shadow, typography } from '@/shared/theme/theme';
 
 interface ButtonProps {
   label: string;

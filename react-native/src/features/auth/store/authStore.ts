@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { AuthSession, TokenPair, User } from '../types';
+import { AuthSession, TokenPair, User } from '@/features/auth/types';
 
 interface AuthState {
   user: User | null;

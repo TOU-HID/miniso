@@ -1,6 +1,6 @@
-import { apiClient } from '../../../shared/api/client';
-import { ApiSuccess } from '../../../shared/api/types';
-import { Comment, PaginatedComments } from '../types';
+import { apiClient } from '@/shared/api/client';
+import { ApiSuccess } from '@/shared/api/types';
+import { Comment, PaginatedComments } from '@/features/comments/types';
 
 export async function getComments(postId: string, page: number): Promise<PaginatedComments> {
   const res = await apiClient.get<ApiSuccess<PaginatedComments>>(`/posts/${postId}/comments`, {

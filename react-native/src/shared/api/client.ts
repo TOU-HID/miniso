@@ -1,9 +1,9 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
-import { API_BASE_URL } from '../constants/config';
-import { useAuthStore } from '../../features/auth/store/authStore';
-import { saveTokens, clearTokens } from '../../features/auth/store/secureStorage';
-import { TokenPair } from '../../features/auth/types';
-import { ApiErrorBody, ApiSuccess } from './types';
+import { API_BASE_URL } from '@/shared/constants/config';
+import { useAuthStore } from '@/features/auth/store/authStore';
+import { saveTokens, clearTokens } from '@/features/auth/store/secureStorage';
+import { TokenPair } from '@/features/auth/types';
+import { ApiErrorBody, ApiSuccess } from '@/shared/api/types';
 
 export const apiClient = axios.create({ baseURL: API_BASE_URL, timeout: 15000 });
 

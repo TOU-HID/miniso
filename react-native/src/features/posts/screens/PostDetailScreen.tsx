@@ -12,29 +12,29 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
-import { AppStackParamList } from '../../../shared/navigation/types';
-import { findPostInFeedCaches } from '../../feed/utils';
-import { formatRelativeTime } from '../../../shared/utils/formatTime';
-import { useLikeMutation } from '../../likes/hooks/useLikeMutation';
-import { LikeButton } from '../../likes/components/LikeButton';
-import { useCommentsQuery } from '../../comments/hooks/useCommentsQuery';
-import { usePostQuery } from '../hooks/usePostQuery';
-import { useDeletePost } from '../hooks/useDeletePost';
-import { useAddComment } from '../../comments/hooks/useAddComment';
-import { CommentList } from '../../comments/components/CommentList';
-import { CommentInput } from '../../comments/components/CommentInput';
-import { LoadingView, ErrorView } from '../../../shared/components/StateViews';
-import { GradientBackground } from '../../../shared/components/GradientBackground';
+import { AppStackParamList } from '@/shared/navigation/types';
+import { findPostInFeedCaches } from '@/features/feed/utils';
+import { formatRelativeTime } from '@/shared/utils/formatTime';
+import { useLikeMutation } from '@/features/likes/hooks/useLikeMutation';
+import { LikeButton } from '@/features/likes/components/LikeButton';
+import { useCommentsQuery } from '@/features/comments/hooks/useCommentsQuery';
+import { usePostQuery } from '@/features/posts/hooks/usePostQuery';
+import { useDeletePost } from '@/features/posts/hooks/useDeletePost';
+import { useAddComment } from '@/features/comments/hooks/useAddComment';
+import { CommentList } from '@/features/comments/components/CommentList';
+import { CommentInput } from '@/features/comments/components/CommentInput';
+import { LoadingView, ErrorView } from '@/shared/components/StateViews';
+import { GradientBackground } from '@/shared/components/GradientBackground';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { getApiErrorMessage } from '../../../shared/api/errors';
-import { useAuthStore } from '../../auth/store/authStore';
+import { getApiErrorMessage } from '@/shared/api/errors';
+import { useAuthStore } from '@/features/auth/store/authStore';
 import {
   colors,
   radius,
   shadow,
   spacing,
   typography,
-} from '../../../shared/theme/theme';
+} from '@/shared/theme/theme';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'PostDetail'>;
 

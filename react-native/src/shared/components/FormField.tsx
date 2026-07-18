@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
-import { GlassSurface } from './GlassSurface';
-import { colors, radius, spacing, typography } from '../theme/theme';
+import { GlassSurface } from '@/shared/components/GlassSurface';
+import { colors, radius, spacing, typography } from '@/shared/theme/theme';
 
 interface FormFieldProps extends TextInputProps {
   label: string;

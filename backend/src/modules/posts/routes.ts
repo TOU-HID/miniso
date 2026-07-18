@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { requireAuth } from '../../middleware/auth';
-import { validate } from '../../middleware/validate';
-import { postIdParamsSchema } from '../../utils/validators';
-import { createPostHandler, deletePostHandler, getPostHandler, listPostsHandler, updatePostHandler } from './controller';
-import { createPostSchema, listPostsQuerySchema } from './schema';
+import { requireAuth } from '@/middleware/auth';
+import { validate } from '@/middleware/validate';
+import { postIdParamsSchema } from '@/utils/validators';
+import { createPostHandler, deletePostHandler, getPostHandler, listPostsHandler, updatePostHandler } from '@/modules/posts/controller';
+import { createPostSchema, listPostsQuerySchema } from '@/modules/posts/schema';
 
 const router = Router();
 

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { updatePost } from '../api/postsApi';
-import { mapPostInFeedCaches } from '../../feed/utils';
+import { updatePost } from '@/features/posts/api/postsApi';
+import { mapPostInFeedCaches } from '@/features/feed/utils';
 
 export function useUpdatePost() {
   const queryClient = useQueryClient();

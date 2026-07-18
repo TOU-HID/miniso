@@ -1,6 +1,6 @@
-import { apiClient } from '../../../shared/api/client';
-import { ApiSuccess } from '../../../shared/api/types';
-import { PaginatedPosts } from '../types';
+import { apiClient } from '@/shared/api/client';
+import { ApiSuccess } from '@/shared/api/types';
+import { PaginatedPosts } from '@/features/feed/types';
 
 export interface GetPostsParams {
   page: number;

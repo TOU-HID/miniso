@@ -1,15 +1,15 @@
 import { Router } from 'express';
-import { requireAuth } from '../../middleware/auth';
-import { authRateLimiter } from '../../middleware/rateLimiter';
-import { validate } from '../../middleware/validate';
+import { requireAuth } from '@/middleware/auth';
+import { authRateLimiter } from '@/middleware/rateLimiter';
+import { validate } from '@/middleware/validate';
 import {
   loginHandler,
   logoutHandler,
   refreshHandler,
   registerPushTokenHandler,
   signupHandler,
-} from './controller';
-import { loginSchema, logoutSchema, pushTokenSchema, refreshSchema, signupSchema } from './schema';
+} from '@/modules/auth/controller';
+import { loginSchema, logoutSchema, pushTokenSchema, refreshSchema, signupSchema } from '@/modules/auth/schema';
 
 const router = Router();
 

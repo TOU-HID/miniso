@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { EvilIcons } from '@expo/vector-icons';
-import { colors } from '../../../shared/theme/theme';
+import { colors } from '@/shared/theme/theme';
 
 interface LikeButtonProps {
   liked: boolean;

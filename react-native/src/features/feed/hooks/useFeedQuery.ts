@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { getPosts } from '../api/feedApi';
+import { getPosts } from '@/features/feed/api/feedApi';
 
 const PAGE_SIZE = 10;
 

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { addComment } from '../api/commentsApi';
-import { mapPostInFeedCaches } from '../../feed/utils';
+import { addComment } from '@/features/comments/api/commentsApi';
+import { mapPostInFeedCaches } from '@/features/feed/utils';
 
 export function useAddComment(postId: string) {
   const queryClient = useQueryClient();

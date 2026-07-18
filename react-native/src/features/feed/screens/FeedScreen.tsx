@@ -15,32 +15,32 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AppStackParamList } from '../../../shared/navigation/types';
-import { useFeedQuery } from '../hooks/useFeedQuery';
-import { useLikeMutation } from '../../likes/hooks/useLikeMutation';
-import { useDeletePost } from '../../posts/hooks/useDeletePost';
-import { PostCard } from '../components/PostCard';
-import { UsernameFilterBar } from '../components/UsernameFilterBar';
+import { AppStackParamList } from '@/shared/navigation/types';
+import { useFeedQuery } from '@/features/feed/hooks/useFeedQuery';
+import { useLikeMutation } from '@/features/likes/hooks/useLikeMutation';
+import { useDeletePost } from '@/features/posts/hooks/useDeletePost';
+import { PostCard } from '@/features/feed/components/PostCard';
+import { UsernameFilterBar } from '@/features/feed/components/UsernameFilterBar';
 import {
   LoadingView,
   ErrorView,
   EmptyView,
-} from '../../../shared/components/StateViews';
-import { GradientBackground } from '../../../shared/components/GradientBackground';
-import { GlassDrawer } from '../../../shared/components/GlassDrawer';
-import { Button } from '../../../shared/components/Button';
-import { getApiErrorMessage } from '../../../shared/api/errors';
-import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue';
-import { useAuthStore } from '../../auth/store/authStore';
-import { useLogout } from '../../auth/hooks/useLogout';
-import { Post } from '../types';
+} from '@/shared/components/StateViews';
+import { GradientBackground } from '@/shared/components/GradientBackground';
+import { GlassDrawer } from '@/shared/components/GlassDrawer';
+import { Button } from '@/shared/components/Button';
+import { getApiErrorMessage } from '@/shared/api/errors';
+import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
+import { useAuthStore } from '@/features/auth/store/authStore';
+import { useLogout } from '@/features/auth/hooks/useLogout';
+import { Post } from '@/features/feed/types';
 import {
   colors,
   radius,
   shadow,
   spacing,
   typography,
-} from '../../../shared/theme/theme';
+} from '@/shared/theme/theme';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'Feed'>;
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useIsAuthenticated } from '../../auth/store/authStore';
-import { registerPushToken } from '../api/notificationsApi';
+import { useIsAuthenticated } from '@/features/auth/store/authStore';
+import { registerPushToken } from '@/features/notifications/api/notificationsApi';
 import {
   configureForegroundPresentation,
   ensureNotificationChannel,
@@ -11,8 +11,8 @@ import {
   subscribeToNotificationResponses,
   subscribeToReceivedNotifications,
   subscribeToTokenRefresh,
-} from '../services/pushNotifications';
-import { navigateToPostDetail } from '../../../shared/navigation/navigationRef';
+} from '@/features/notifications/services/pushNotifications';
+import { navigateToPostDetail } from '@/shared/navigation/navigationRef';
 
 // Like/comment notifications always carry the affected post's id — see
 // notifyPostActivity in backend/src/modules/notifications/service.ts for the wire shape.

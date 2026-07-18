@@ -1,8 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { GlassSurface } from '../../../shared/components/GlassSurface';
-import { colors, radius, spacing, typography } from '../../../shared/theme/theme';
+import { GlassSurface } from '@/shared/components/GlassSurface';
+import { colors, radius, spacing, typography } from '@/shared/theme/theme';
 
 interface CommentInputProps {
   value: string;

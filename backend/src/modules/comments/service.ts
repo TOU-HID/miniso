@@ -1,10 +1,10 @@
 import { Types } from 'mongoose';
-import { Comment } from '../../models/Comment';
-import { Post } from '../../models/Post';
-import { User } from '../../models/User';
-import { ApiError } from '../../utils/ApiError';
-import { notifyPostActivity } from '../notifications/service';
-import { CreateCommentInput, ListCommentsQuery } from './schema';
+import { Comment } from '@/models/Comment';
+import { Post } from '@/models/Post';
+import { User } from '@/models/User';
+import { ApiError } from '@/utils/ApiError';
+import { notifyPostActivity } from '@/modules/notifications/service';
+import { CreateCommentInput, ListCommentsQuery } from '@/modules/comments/schema';
 
 export interface CommentDTO {
   id: string;

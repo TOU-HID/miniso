@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { createApp } from '../src/app';
+import { createApp } from '@/app';
 import { signupUser } from './helpers';
 
 const app = createApp();

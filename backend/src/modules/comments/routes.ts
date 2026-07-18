@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { requireAuth } from '../../middleware/auth';
-import { validate } from '../../middleware/validate';
-import { postIdParamsSchema } from '../../utils/validators';
-import { addCommentHandler, listCommentsHandler } from './controller';
-import { createCommentSchema, listCommentsQuerySchema } from './schema';
+import { requireAuth } from '@/middleware/auth';
+import { validate } from '@/middleware/validate';
+import { postIdParamsSchema } from '@/utils/validators';
+import { addCommentHandler, listCommentsHandler } from '@/modules/comments/controller';
+import { createCommentSchema, listCommentsQuerySchema } from '@/modules/comments/schema';
 
 const router = Router();
 

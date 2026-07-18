@@ -1,7 +1,7 @@
 import { InfiniteData, useMutation, useQueryClient } from '@tanstack/react-query';
-import { toggleLike } from '../api/likesApi';
-import { PaginatedPosts } from '../../feed/types';
-import { mapPostInFeedCaches } from '../../feed/utils';
+import { toggleLike } from '@/features/likes/api/likesApi';
+import { PaginatedPosts } from '@/features/feed/types';
+import { mapPostInFeedCaches } from '@/features/feed/utils';
 
 type FeedData = InfiniteData<PaginatedPosts>;
 

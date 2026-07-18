@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { glass, radius as radiusTokens } from '../theme/theme';
+import { glass, radius as radiusTokens } from '@/shared/theme/theme';
 
 type GlassVariant = keyof typeof glass;
 

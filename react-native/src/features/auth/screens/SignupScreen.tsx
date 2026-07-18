@@ -8,13 +8,13 @@ import {
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AuthStackParamList } from '../../../shared/navigation/types';
-import { FormField } from '../../../shared/components/FormField';
-import { Button } from '../../../shared/components/Button';
-import { GradientBackground } from '../../../shared/components/GradientBackground';
-import { getApiErrorMessage } from '../../../shared/api/errors';
-import { useSignup } from '../hooks/useSignup';
-import { useResponsive } from '../../../shared/hooks/useResponsive';
+import { AuthStackParamList } from '@/shared/navigation/types';
+import { FormField } from '@/shared/components/FormField';
+import { Button } from '@/shared/components/Button';
+import { GradientBackground } from '@/shared/components/GradientBackground';
+import { getApiErrorMessage } from '@/shared/api/errors';
+import { useSignup } from '@/features/auth/hooks/useSignup';
+import { useResponsive } from '@/shared/hooks/useResponsive';
 import {
   colors,
   layout,
@@ -22,7 +22,7 @@ import {
   shadow,
   spacing,
   typography,
-} from '../../../shared/theme/theme';
+} from '@/shared/theme/theme';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Signup'>;
 

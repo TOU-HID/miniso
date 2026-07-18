@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { sendSuccess } from '../../utils/response';
-import * as commentsService from './service';
-import { ListCommentsQuery } from './schema';
+import { sendSuccess } from '@/utils/response';
+import * as commentsService from '@/modules/comments/service';
+import { ListCommentsQuery } from '@/modules/comments/schema';
 
 export async function addCommentHandler(req: Request, res: Response): Promise<void> {
   const comment = await commentsService.addComment(req.params.id, req.userId!, req.body);

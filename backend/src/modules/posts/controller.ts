@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { sendSuccess } from '../../utils/response';
-import * as postsService from './service';
-import { ListPostsQuery } from './schema';
+import { sendSuccess } from '@/utils/response';
+import * as postsService from '@/modules/posts/service';
+import { ListPostsQuery } from '@/modules/posts/schema';
 
 export async function createPostHandler(req: Request, res: Response): Promise<void> {
   const post = await postsService.createPost(req.userId!, req.body);

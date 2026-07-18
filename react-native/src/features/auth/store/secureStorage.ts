@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import { AuthSession, TokenPair, User } from '../types';
+import { AuthSession, TokenPair, User } from '@/features/auth/types';
 
 const ACCESS_TOKEN_KEY = 'accessToken';
 const REFRESH_TOKEN_KEY = 'refreshToken';

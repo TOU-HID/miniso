@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AppStackParamList } from '../../../shared/navigation/types';
-import { Button } from '../../../shared/components/Button';
-import { GradientBackground } from '../../../shared/components/GradientBackground';
-import { getApiErrorMessage } from '../../../shared/api/errors';
-import { useCreatePost } from '../hooks/useCreatePost';
-import { useUpdatePost } from '../hooks/useUpdatePost';
-import { CreatePostForm } from '../components/CreatePostForm';
-import { colors, spacing, typography } from '../../../shared/theme/theme';
+import { AppStackParamList } from '@/shared/navigation/types';
+import { Button } from '@/shared/components/Button';
+import { GradientBackground } from '@/shared/components/GradientBackground';
+import { getApiErrorMessage } from '@/shared/api/errors';
+import { useCreatePost } from '@/features/posts/hooks/useCreatePost';
+import { useUpdatePost } from '@/features/posts/hooks/useUpdatePost';
+import { CreatePostForm } from '@/features/posts/components/CreatePostForm';
+import { colors, spacing, typography } from '@/shared/theme/theme';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'CreatePost'>;
 

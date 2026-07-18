@@ -1,5 +1,5 @@
-import { getFirebaseApp } from '../../config/firebase';
-import { User } from '../../models/User';
+import { getFirebaseApp } from '@/config/firebase';
+import { User } from '@/models/User';
 
 export type NotificationType = 'like' | 'comment';
 

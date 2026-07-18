@@ -1,5 +1,5 @@
 import { isAxiosError } from 'axios';
-import { ApiErrorBody } from './types';
+import { ApiErrorBody } from '@/shared/api/types';
 
 export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong. Please try again.'): string {
   if (isAxiosError<ApiErrorBody>(error)) {

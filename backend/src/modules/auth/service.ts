@@ -1,14 +1,14 @@
 import bcrypt from 'bcrypt';
-import { User, IUser } from '../../models/User';
-import { RefreshToken } from '../../models/RefreshToken';
-import { ApiError } from '../../utils/ApiError';
+import { User, IUser } from '@/models/User';
+import { RefreshToken } from '@/models/RefreshToken';
+import { ApiError } from '@/utils/ApiError';
 import {
   generateRefreshToken,
   hashToken,
   REFRESH_TOKEN_TTL_MS,
   signAccessToken,
-} from './tokens';
-import { SignupInput, LoginInput } from './schema';
+} from '@/modules/auth/tokens';
+import { SignupInput, LoginInput } from '@/modules/auth/schema';
 
 const BCRYPT_ROUNDS = 12;
 

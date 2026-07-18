@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { getComments } from '../api/commentsApi';
+import { getComments } from '@/features/comments/api/commentsApi';
 
 export function useCommentsQuery(postId: string) {
   return useInfiniteQuery({

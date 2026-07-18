@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { sendSuccess } from '../../utils/response';
-import * as authService from './service';
+import { sendSuccess } from '@/utils/response';
+import * as authService from '@/modules/auth/service';
 
 export async function signupHandler(req: Request, res: Response): Promise<void> {
   const result = await authService.signup(req.body);

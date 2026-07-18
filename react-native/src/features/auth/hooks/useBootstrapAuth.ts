@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { refreshAccessToken } from '../../../shared/api/client';
-import { useAuthStore } from '../store/authStore';
-import { clearTokens, loadSession } from '../store/secureStorage';
+import { refreshAccessToken } from '@/shared/api/client';
+import { useAuthStore } from '@/features/auth/store/authStore';
+import { clearTokens, loadSession } from '@/features/auth/store/secureStorage';
 
 // Section 6.7 — on cold app start, restore whatever session was persisted, then validate/
 // rotate it with a silent refresh before the app shows any authenticated screen. A stored

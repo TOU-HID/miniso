@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
-import { NOTIFICATION_CHANNEL_ID } from '../../../shared/constants/config';
+import { NOTIFICATION_CHANNEL_ID } from '@/shared/constants/config';
 
 // Every function here is a deliberate no-op on iOS (plan.md section 7.7) — real push
 // delivery to iOS needs a paid Apple Developer Program membership (for the APNs key)

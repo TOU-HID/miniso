@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { GlassSurface } from '../../../shared/components/GlassSurface';
-import { colors, radius, spacing, typography } from '../../../shared/theme/theme';
+import { GlassSurface } from '@/shared/components/GlassSurface';
+import { colors, radius, spacing, typography } from '@/shared/theme/theme';
 
 const MAX_LENGTH = 2000;
 

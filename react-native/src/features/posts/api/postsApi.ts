@@ -1,6 +1,6 @@
-import { apiClient } from '../../../shared/api/client';
-import { ApiSuccess } from '../../../shared/api/types';
-import { Post } from '../../feed/types';
+import { apiClient } from '@/shared/api/client';
+import { ApiSuccess } from '@/shared/api/types';
+import { Post } from '@/features/feed/types';
 
 export async function createPost(content: string): Promise<Post> {
   const res = await apiClient.post<ApiSuccess<Post>>('/posts', { content });

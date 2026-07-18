@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
-import { NOTIFICATION_CHANNEL_ID } from '../../../shared/constants/config';
+import { NOTIFICATION_CHANNEL_ID } from '@/shared/constants/config';
 
 // expo-notifications does NOT auto-display a data-only remote message (no top-level
 // "notification" block) — it only delivers the raw data. This task is what actually shows

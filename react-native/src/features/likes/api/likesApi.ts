@@ -1,5 +1,5 @@
-import { apiClient } from '../../../shared/api/client';
-import { ApiSuccess } from '../../../shared/api/types';
+import { apiClient } from '@/shared/api/client';
+import { ApiSuccess } from '@/shared/api/types';
 
 export interface ToggleLikeResult {
   liked: boolean;

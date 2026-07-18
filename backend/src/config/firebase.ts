@@ -1,5 +1,5 @@
 import admin from 'firebase-admin';
-import { env, firebaseConfigured } from './env';
+import { env, firebaseConfigured } from '@/config/env';
 
 let app: admin.app.App | null = null;
 

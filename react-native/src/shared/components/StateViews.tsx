@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Button } from './Button';
-import { colors, spacing, typography } from '../theme/theme';
+import { Button } from '@/shared/components/Button';
+import { colors, spacing, typography } from '@/shared/theme/theme';
 
 export function LoadingView({ label }: { label?: string }) {
   return (

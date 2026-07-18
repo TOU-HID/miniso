@@ -1,9 +1,9 @@
 import React, { ReactElement } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { Comment } from '../types';
-import { formatRelativeTime } from '../../../shared/utils/formatTime';
-import { LoadingView, EmptyView } from '../../../shared/components/StateViews';
-import { colors, spacing, typography } from '../../../shared/theme/theme';
+import { Comment } from '@/features/comments/types';
+import { formatRelativeTime } from '@/shared/utils/formatTime';
+import { LoadingView, EmptyView } from '@/shared/components/StateViews';
+import { colors, spacing, typography } from '@/shared/theme/theme';
 
 interface CommentListProps {
   comments: Comment[];

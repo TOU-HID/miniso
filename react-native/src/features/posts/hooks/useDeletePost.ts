@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { deletePost } from '../api/postsApi';
-import { removePostFromFeedCaches } from '../../feed/utils';
+import { deletePost } from '@/features/posts/api/postsApi';
+import { removePostFromFeedCaches } from '@/features/feed/utils';
 
 export function useDeletePost() {
   const queryClient = useQueryClient();

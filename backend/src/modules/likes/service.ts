@@ -1,7 +1,7 @@
-import { Like } from '../../models/Like';
-import { Post } from '../../models/Post';
-import { ApiError } from '../../utils/ApiError';
-import { notifyPostActivity } from '../notifications/service';
+import { Like } from '@/models/Like';
+import { Post } from '@/models/Post';
+import { ApiError } from '@/utils/ApiError';
+import { notifyPostActivity } from '@/modules/notifications/service';
 
 export interface ToggleLikeResult {
   liked: boolean;

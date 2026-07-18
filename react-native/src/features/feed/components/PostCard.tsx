@@ -1,16 +1,16 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Post } from '../types';
-import { formatRelativeTime } from '../../../shared/utils/formatTime';
-import { LikeButton } from '../../likes/components/LikeButton';
+import { Post } from '@/features/feed/types';
+import { formatRelativeTime } from '@/shared/utils/formatTime';
+import { LikeButton } from '@/features/likes/components/LikeButton';
 import {
   colors,
   radius,
   shadow,
   spacing,
   typography,
-} from '../../../shared/theme/theme';
+} from '@/shared/theme/theme';
 
 interface PostCardProps {
   post: Post;

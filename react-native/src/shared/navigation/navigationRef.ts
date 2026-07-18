@@ -1,5 +1,5 @@
 import { createNavigationContainerRef } from '@react-navigation/native';
-import { AppStackParamList } from './types';
+import { AppStackParamList } from '@/shared/navigation/types';
 
 // The notification-tap handler lives outside any screen component, so it has no
 // `navigation` prop of its own — this ref is the one way to navigate imperatively from

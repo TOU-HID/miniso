@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import * as authApi from '../api/authApi';
-import { useAuthStore } from '../store/authStore';
-import { clearTokens } from '../store/secureStorage';
+import * as authApi from '@/features/auth/api/authApi';
+import { useAuthStore } from '@/features/auth/store/authStore';
+import { clearTokens } from '@/features/auth/store/secureStorage';
 
 export function useLogout() {
   const clearSession = useAuthStore((s) => s.clearSession);

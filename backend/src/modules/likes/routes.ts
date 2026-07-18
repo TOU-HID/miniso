@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { requireAuth } from '../../middleware/auth';
-import { validate } from '../../middleware/validate';
-import { postIdParamsSchema } from '../../utils/validators';
-import { toggleLikeHandler } from './controller';
+import { requireAuth } from '@/middleware/auth';
+import { validate } from '@/middleware/validate';
+import { postIdParamsSchema } from '@/utils/validators';
+import { toggleLikeHandler } from '@/modules/likes/controller';
 
 const router = Router();
 

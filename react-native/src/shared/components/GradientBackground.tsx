@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { StyleProp, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { gradient } from '../theme/theme';
+import { gradient } from '@/shared/theme/theme';
 
 interface GradientBackgroundProps {
   style?: StyleProp<ViewStyle>;
