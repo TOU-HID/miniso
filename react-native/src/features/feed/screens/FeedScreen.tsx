@@ -167,6 +167,11 @@ export function FeedScreen({ navigation }: Props) {
               onRefresh={handleManualRefresh}
               tintColor={colors.textPrimary}
               colors={[colors.accent]}
+              // Without this the spinner draws at the FlatList's own top edge, which sits
+              // directly underneath FloatingFeedHeader (an opaque, absolutely-positioned
+              // overlay) — it renders, just hidden behind the header. This pushes it down
+              // to where the visible list content actually starts.
+              progressViewOffset={listPaddingTop}
             />
           }
           onEndReachedThreshold={0.4}

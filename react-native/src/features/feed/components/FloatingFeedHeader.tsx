@@ -34,14 +34,21 @@ export function FloatingFeedHeader({
   onFilterBarLayout,
 }: FloatingFeedHeaderProps) {
   return (
-    <View style={styles.floatingHeader}>
+    // box-none: this whole overlay sits on top of the FlatList (absolute + zIndex), and
+    // without this its transparent regions (the status-bar strip, the margins/gaps around
+    // the filter bar's card) would still capture touches — including the touch-and-drag
+    // that starts a pull-to-refresh gesture right where a thumb naturally lands at the top
+    // of the screen, silently swallowing it before it ever reaches the list. box-none lets
+    // those empty areas pass touches through while children (the menu button, the filter
+    // input) keep their own normal hit-testing.
+    <View style={styles.floatingHeader} pointerEvents="box-none">
       {/* Covers just the status-bar inset — the FlatList underneath is full-bleed to y=0
           for the scroll-collapse effect, so without this, scrolled content shows through
           behind the status bar icons. Kept separate from the top bar/filter bar below (not
           a single backgroundColor spanning the whole header) so posts still hide only
           behind the (opaque) top bar — the filter bar keeps floating over visible,
           scrolling content around/behind its own card, not an oversized solid block. */}
-      <View style={{ height: insetsTop, backgroundColor: colors.surface }} />
+      <View style={{ height: insetsTop, backgroundColor: colors.surface }} pointerEvents="none" />
       <FeedTopBar
         username={username}
         onMenuPress={onMenuPress}

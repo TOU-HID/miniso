@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -12,6 +12,7 @@ import { AuthStackParamList } from '@/shared/navigation/types';
 import { FormField } from '@/shared/components/FormField';
 import { Button } from '@/shared/components/Button';
 import { GradientBackground } from '@/shared/components/GradientBackground';
+import { InfoModal } from '@/shared/components/InfoModal';
 import { getApiErrorMessage } from '@/shared/api/errors';
 import { useSignup } from '@/features/auth/hooks/useSignup';
 import { useResponsive } from '@/shared/hooks/useResponsive';
@@ -40,8 +41,20 @@ export function SignupScreen({ navigation }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [showConfirmation, setShowConfirmation] = useState(false);
 
   const signup = useSignup();
+
+  // Holds the confirmation modal on screen briefly, then hands off to the login screen —
+  // replace (not navigate) so Signup isn't left in the back stack behind it.
+  useEffect(() => {
+    if (!showConfirmation) return;
+    const timer = setTimeout(() => {
+      setShowConfirmation(false);
+      navigation.replace('Login');
+    }, 1800);
+    return () => clearTimeout(timer);
+  }, [showConfirmation, navigation]);
 
   function handleSubmit() {
     const errors: FieldErrors = {};
@@ -59,11 +72,14 @@ export function SignupScreen({ navigation }: Props) {
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
-    signup.mutate({
-      username: trimmedUsername,
-      email: email.trim().toLowerCase(),
-      password,
-    });
+    signup.mutate(
+      {
+        username: trimmedUsername,
+        email: email.trim().toLowerCase(),
+        password,
+      },
+      { onSuccess: () => setShowConfirmation(true) },
+    );
   }
 
   return (
@@ -141,6 +157,11 @@ export function SignupScreen({ navigation }: Props) {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+      <InfoModal
+        visible={showConfirmation}
+        title="Account created!"
+        message="Redirecting you to log in…"
+      />
     </GradientBackground>
   );
 }
