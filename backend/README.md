@@ -115,6 +115,23 @@ Paginated feed, newest first.
 - 200 → `{ posts: PostDTO[], page, limit, hasMore }`
 - An unknown `username` returns an empty `posts` array rather than an error.
 
+### `PATCH /api/posts/:id` 🔒
+
+Edit a post's content. Author-only.
+
+- Body: `{ "content": string (1-2000 chars) }` — same constraints as creating a post
+- 200 → the updated post (`PostDTO`, same shape as `POST /api/posts`)
+- 403 `NOT_POST_AUTHOR` if the caller isn't the post's author
+- 404 `POST_NOT_FOUND`
+
+### `DELETE /api/posts/:id` 🔒
+
+Delete a post. Author-only. Cascades — also deletes every like and comment on the post.
+
+- 200 → `{ id: string }`
+- 403 `NOT_POST_AUTHOR` if the caller isn't the post's author
+- 404 `POST_NOT_FOUND`
+
 ### `POST /api/posts/:id/like` 🔒
 
 Toggle a like on/off for a post. Liking (not unliking) triggers a push notification to the post's author, unless the author is liking their own post.
@@ -132,7 +149,7 @@ Add a comment to a post. Triggers a push notification to the post's author, unle
 
 ### `GET /api/posts/:id/comments` 🔒
 
-Paginated comments for a post, newest first (kept separate from `GET /api/posts` — see `plan.md` section 5 for why).
+Paginated comments for a post, newest first (kept separate from `GET /api/posts`.
 
 - Query: `page` (default 1), `limit` (default 20, max 50)
 - 200 → `{ comments: CommentDTO[], page, limit, hasMore }`
@@ -142,7 +159,7 @@ Paginated comments for a post, newest first (kept separate from `GET /api/posts`
 
 ## Notifications
 
-`POST /api/posts/:id/like` and `POST /api/posts/:id/comment` both fire a **data-only** FCM message (`{ title, body, postId, type }`, no top-level `notification` block) to the post author's registered device token, skipping self-notifications. Sending is fire-and-forget: it never blocks or fails the API response, and silently no-ops if Firebase isn't configured or the author has no registered token. Display on the client is handled entirely by Notifee (see `plan.md` section 7.5) — this backend never controls how the notification looks, only what data it carries.
+`POST /api/posts/:id/like` and `POST /api/posts/:id/comment` both fire a **data-only** FCM message (`{ title, body, postId, type }`, no top-level `notification` block) to the post author's registered device token, skipping self-notifications. Sending is fire-and-forget: it never blocks or fails the API response, and silently no-ops if Firebase isn't configured or the author has no registered token. Display on the client is handled entirely by Notifee — this backend never controls how the notification looks, only what data it carries.
 
 ## Tests
 
