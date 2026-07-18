@@ -18,26 +18,23 @@ interface GlassSurfaceProps {
   children?: ReactNode;
 }
 
-// The core glassmorphism primitive: a real backdrop blur (expo-blur) layered under a
-// semi-transparent tint + hairline border. Used for the drawer, buttons, and glass-style
-// inputs — the top bar/feed filter bar moved to a solid surface (see PostCard) instead.
+// A semi-transparent tint + hairline border, layered via expo-blur's BlurView. Used for
+// the drawer, buttons, and glass-style inputs — the top bar/feed filter bar moved to a
+// solid surface (see PostCard) instead.
+//
+// Not an actual frosted-glass blur on Android: real blur there needs blurMethod set to
+// one of the "dimezisBlurView*" options, which (as of this expo-blur version) only works
+// if the content behind the BlurView is wrapped in a BlurTargetView with a matching ref —
+// a real per-screen wiring requirement, not a prop. Without it, those methods silently
+// fall back to blurMethod="none" (this default) anyway, so there's no behavior difference
+// today; BlurView here is just a semi-transparent tinted panel. Revisit if/when genuine
+// blur is worth wiring up BlurTargetView for.
 export function GlassSurface({ variant = 'card', radius = radiusTokens.lg, style, contentStyle, borderColor, children }: GlassSurfaceProps) {
   const tokens = glass[variant];
 
   return (
     <View style={[{ borderRadius: radius, overflow: 'hidden' }, style]}>
-      {/* expo-blur defaults to blurMethod="none" on Android — a plain tinted view with
-          no real blur at all, regardless of `intensity`. This is what actually turns the
-          blur on; SDK31+ covers effectively every device this app runs on, and falls back
-          to the old no-op tint automatically on anything older. blurReductionFactor={1}
-          stops Android from halving the requested intensity again on top of that. */}
-      <BlurView
-        intensity={tokens.intensity}
-        tint={tokens.tint}
-        blurMethod="dimezisBlurViewSdk31Plus"
-        blurReductionFactor={1}
-        style={StyleSheet.absoluteFill}
-      />
+      <BlurView intensity={tokens.intensity} tint={tokens.tint} style={StyleSheet.absoluteFill} />
       <View
         style={[
           StyleSheet.absoluteFill,

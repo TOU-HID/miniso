@@ -2,8 +2,6 @@
 
 Node.js/Express/TypeScript API for the Mini Social Feed App: authentication, posts, likes, comments, and FCM push notifications.
 
-**Status:** Backend complete — Auth, Posts, Likes, Comments, and FCM notification sending are all implemented and tested. Mobile app is next — see `plan.md` in the repo root for the full build plan.
-
 ## Tech stack
 
 - Node.js + Express + TypeScript
@@ -15,21 +13,24 @@ Node.js/Express/TypeScript API for the Mini Social Feed App: authentication, pos
 ## Setup
 
 1. **Install dependencies**
+
    ```
    npm install
    ```
 
 2. **Environment variables** — copy `.env.example` to `.env` and fill in:
+
    ```
    cp .env.example .env
    ```
-   | Variable | Required | Notes |
-   |---|---|---|
-   | `MONGODB_URI` | ✅ | MongoDB Atlas connection string (Database → Connect → Drivers). Create a free M0 cluster if you don't have one. |
-   | `JWT_ACCESS_SECRET` | ✅ | Long random string used to sign access tokens. |
-   | `PORT` | no (default `4000`) | |
-   | `CORS_ORIGIN` | no (default `*`) | Comma-separated allowlist for production. |
-   | `FIREBASE_PROJECT_ID` / `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` | no | Firebase Admin SDK service account (Project Settings → Service Accounts → Generate new private key). The server boots and works fully without these — like/comment notification sends just silently no-op if unset, they never fail the API request. |
+
+   | Variable                                                                 | Required            | Notes                                                                                                                                                                                                                                                |
+   | ------------------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `MONGODB_URI`                                                            | ✅                  | MongoDB Atlas connection string (Database → Connect → Drivers). Create a free M0 cluster if you don't have one.                                                                                                                                      |
+   | `JWT_ACCESS_SECRET`                                                      | ✅                  | Long random string used to sign access tokens.                                                                                                                                                                                                       |
+   | `PORT`                                                                   | no (default `4000`) |                                                                                                                                                                                                                                                      |
+   | `CORS_ORIGIN`                                                            | no (default `*`)    | Comma-separated allowlist for production.                                                                                                                                                                                                            |
+   | `FIREBASE_PROJECT_ID` / `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` | no                  | Firebase Admin SDK service account (Project Settings → Service Accounts → Generate new private key). The server boots and works fully without these — like/comment notification sends just silently no-op if unset, they never fail the API request. |
 
 3. **Run the dev server** (auto-restarts on change):
    ```
@@ -39,14 +40,14 @@ Node.js/Express/TypeScript API for the Mini Social Feed App: authentication, pos
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Run the server locally with hot reload (`tsx watch`) |
-| `npm run build` | Compile TypeScript to `dist/` |
-| `npm start` | Run the compiled server (`dist/server.js`) |
-| `npm test` | Run the Jest test suite against an in-memory MongoDB — no `.env`/Atlas needed |
-| `npm run typecheck` | Type-check without emitting output |
-| `npm run lint` | Run ESLint |
+| Command             | What it does                                                                  |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`       | Run the server locally with hot reload (`tsx watch`)                          |
+| `npm run build`     | Compile TypeScript to `dist/`                                                 |
+| `npm start`         | Run the compiled server (`dist/server.js`)                                    |
+| `npm test`          | Run the Jest test suite against an in-memory MongoDB — no `.env`/Atlas needed |
+| `npm run typecheck` | Type-check without emitting output                                            |
+| `npm run lint`      | Run ESLint                                                                    |
 
 ## Authentication
 
@@ -57,62 +58,82 @@ All protected routes expect `Authorization: Bearer <accessToken>`.
 ## API Reference
 
 Every response is wrapped in a consistent envelope:
+
 ```json
 { "success": true, "data": { ... } }
 { "success": false, "error": { "code": "VALIDATION_ERROR", "message": "..." } }
 ```
 
 ### `POST /api/auth/signup`
+
 Create an account.
+
 - Body: `{ "username": string (3-30 chars, alphanumeric/underscore), "email": string, "password": string (min 8 chars) }`
 - 201 → `{ user: { id, username, email }, accessToken, refreshToken }`
 - 409 `USER_EXISTS` if the username or email is already taken.
 
 ### `POST /api/auth/login`
+
 - Body: `{ "email": string, "password": string }`
 - 200 → `{ user, accessToken, refreshToken }`
 - 401 `INVALID_CREDENTIALS` on bad email/password.
 
 ### `POST /api/auth/refresh`
+
 Exchange a refresh token for a new access + refresh pair (rotates the refresh token).
+
 - Body: `{ "refreshToken": string }`
 - 200 → `{ accessToken, refreshToken }` (new pair — the old refresh token is now dead)
 - 401 `INVALID_REFRESH_TOKEN` / `REFRESH_TOKEN_EXPIRED` / `REFRESH_TOKEN_REUSED`
 
 ### `POST /api/auth/logout` 🔒
+
 Revokes the given refresh token.
+
 - Body: `{ "refreshToken": string }`
 - 200 → `{ loggedOut: true }`
 
 ### `POST /api/auth/push-token` 🔒
+
 Registers/updates the caller's FCM device token (used later for notification delivery).
+
 - Body: `{ "fcmToken": string }`
 - 200 → `{ registered: true }`
 
 ### `POST /api/posts` 🔒
+
 Create a text post.
+
 - Body: `{ "content": string (1-2000 chars) }`
 - 201 → the created post: `{ id, content, author: { id, username }, createdAt, likeCount, commentCount, likedByMe }`
 
 ### `GET /api/posts` 🔒
+
 Paginated feed, newest first.
+
 - Query: `page` (default 1), `limit` (default 10, max 50), `username` (optional filter — case-insensitive substring match, e.g. `username=ali` matches `Alice`, `kalia`; returns posts from every matching author)
 - 200 → `{ posts: PostDTO[], page, limit, hasMore }`
 - An unknown `username` returns an empty `posts` array rather than an error.
 
 ### `POST /api/posts/:id/like` 🔒
+
 Toggle a like on/off for a post. Liking (not unliking) triggers a push notification to the post's author, unless the author is liking their own post.
+
 - 200 → `{ liked: boolean, likeCount: number }`
 - 404 `POST_NOT_FOUND`
 
 ### `POST /api/posts/:id/comment` 🔒
+
 Add a comment to a post. Triggers a push notification to the post's author, unless the author is commenting on their own post.
+
 - Body: `{ "content": string (1-1000 chars) }`
 - 201 → `{ id, content, author: { id, username }, createdAt }`
 - 404 `POST_NOT_FOUND`
 
 ### `GET /api/posts/:id/comments` 🔒
+
 Paginated comments for a post, newest first (kept separate from `GET /api/posts` — see `plan.md` section 5 for why).
+
 - Query: `page` (default 1), `limit` (default 20, max 50)
 - 200 → `{ comments: CommentDTO[], page, limit, hasMore }`
 - 404 `POST_NOT_FOUND`
@@ -128,4 +149,5 @@ Paginated comments for a post, newest first (kept separate from `GET /api/posts`
 ```
 npm test
 ```
+
 Spins up an in-memory MongoDB instance per test run (via `mongodb-memory-server`) — no external database, `.env`, or Firebase credentials needed. Covers: the full auth flow including refresh-token rotation and reuse detection; post creation/pagination/filtering; like toggling (including self-likes and the effect on the feed's `likeCount`/`likedByMe`); and comment creation/pagination (including the effect on the feed's `commentCount`). 32 tests total.

@@ -2,6 +2,7 @@ import React from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { FeedTopBar } from '@/features/feed/components/FeedTopBar';
 import { UsernameFilterBar } from '@/features/feed/components/UsernameFilterBar';
+import { colors } from '@/shared/theme/theme';
 
 interface FloatingFeedHeaderProps {
   username?: string;
@@ -33,7 +34,14 @@ export function FloatingFeedHeader({
   onFilterBarLayout,
 }: FloatingFeedHeaderProps) {
   return (
-    <View style={[styles.floatingHeader, { paddingTop: insetsTop }]}>
+    <View style={styles.floatingHeader}>
+      {/* Covers just the status-bar inset — the FlatList underneath is full-bleed to y=0
+          for the scroll-collapse effect, so without this, scrolled content shows through
+          behind the status bar icons. Kept separate from the top bar/filter bar below (not
+          a single backgroundColor spanning the whole header) so posts still hide only
+          behind the (opaque) top bar — the filter bar keeps floating over visible,
+          scrolling content around/behind its own card, not an oversized solid block. */}
+      <View style={{ height: insetsTop, backgroundColor: colors.surface }} />
       <FeedTopBar
         username={username}
         onMenuPress={onMenuPress}
