@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Alert,
   FlatList,
   Pressable,
   RefreshControl,
@@ -19,6 +18,7 @@ import { PostCard } from '@/features/feed/components/PostCard';
 import { FeedTopBar } from '@/features/feed/components/FeedTopBar';
 import { FloatingFeedHeader } from '@/features/feed/components/FloatingFeedHeader';
 import { FeedDrawer } from '@/features/feed/components/FeedDrawer';
+import { ActionSheet } from '@/shared/components/ActionSheet';
 import {
   LoadingView,
   ErrorView,
@@ -41,6 +41,8 @@ export function FeedScreen({ navigation }: Props) {
   // including the silent one a notification triggers via invalidateQueries — and would
   // otherwise pop the pull-to-refresh spinner for a background update the user didn't ask for.
   const [isManualRefreshing, setIsManualRefreshing] = useState(false);
+  const [optionsTarget, setOptionsTarget] = useState<Post | null>(null);
+  const [confirmDeleteTarget, setConfirmDeleteTarget] = useState<Post | null>(null);
   const insets = useSafeAreaInsets();
   const debouncedUsername = useDebouncedValue(usernameInput);
 
@@ -72,24 +74,7 @@ export function FeedScreen({ navigation }: Props) {
   }
 
   function handlePostOptions(post: Post) {
-    Alert.alert('Post options', undefined, [
-      {
-        text: 'Edit',
-        onPress: () =>
-          navigation.navigate('CreatePost', { postId: post.id, initialContent: post.content }),
-      },
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: () => {
-          Alert.alert('Delete post?', 'This cannot be undone.', [
-            { text: 'Cancel', style: 'cancel' },
-            { text: 'Delete', style: 'destructive', onPress: () => deletePost.mutate(post.id) },
-          ]);
-        },
-      },
-      { text: 'Cancel', style: 'cancel' },
-    ]);
+    setOptionsTarget(post);
   }
 
   function handleLogout() {
@@ -219,6 +204,43 @@ export function FeedScreen({ navigation }: Props) {
         </Pressable>
       </View>
       {drawer}
+      <ActionSheet
+        visible={optionsTarget !== null}
+        actions={[
+          {
+            label: 'Edit',
+            onPress: () => {
+              if (optionsTarget) {
+                navigation.navigate('CreatePost', {
+                  postId: optionsTarget.id,
+                  initialContent: optionsTarget.content,
+                });
+              }
+            },
+          },
+          {
+            label: 'Delete',
+            destructive: true,
+            onPress: () => setConfirmDeleteTarget(optionsTarget),
+          },
+        ]}
+        onCancel={() => setOptionsTarget(null)}
+      />
+      <ActionSheet
+        visible={confirmDeleteTarget !== null}
+        title="Delete post?"
+        message="This cannot be undone."
+        actions={[
+          {
+            label: 'Delete',
+            destructive: true,
+            onPress: () => {
+              if (confirmDeleteTarget) deletePost.mutate(confirmDeleteTarget.id);
+            },
+          },
+        ]}
+        onCancel={() => setConfirmDeleteTarget(null)}
+      />
     </GradientBackground>
   );
 }

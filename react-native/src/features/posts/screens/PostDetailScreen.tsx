@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -22,6 +21,7 @@ import { useAddComment } from '@/features/comments/hooks/useAddComment';
 import { CommentList } from '@/features/comments/components/CommentList';
 import { CommentInput } from '@/features/comments/components/CommentInput';
 import { PostDetailHeader } from '@/features/posts/components/PostDetailHeader';
+import { ActionSheet } from '@/shared/components/ActionSheet';
 import { LoadingView, ErrorView } from '@/shared/components/StateViews';
 import { GradientBackground } from '@/shared/components/GradientBackground';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -40,6 +40,8 @@ export function PostDetailScreen({ route, navigation }: Props) {
     findPostInFeedCaches(queryClient, postId),
   );
   const [commentText, setCommentText] = useState('');
+  const [showOptions, setShowOptions] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const likeMutation = useLikeMutation();
   const addComment = useAddComment(postId);
@@ -69,34 +71,11 @@ export function PostDetailScreen({ route, navigation }: Props) {
 
   function handlePostOptions() {
     if (!post) return;
-    Alert.alert('Post options', undefined, [
-      {
-        text: 'Edit',
-        onPress: () =>
-          navigation.navigate('CreatePost', {
-            postId: post.id,
-            initialContent: post.content,
-          }),
-      },
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: () => {
-          Alert.alert('Delete post?', 'This cannot be undone.', [
-            { text: 'Cancel', style: 'cancel' },
-            {
-              text: 'Delete',
-              style: 'destructive',
-              onPress: () =>
-                deletePostMutation.mutate(postId, {
-                  onSuccess: () => navigation.goBack(),
-                }),
-            },
-          ]);
-        },
-      },
-      { text: 'Cancel', style: 'cancel' },
-    ]);
+    setShowOptions(true);
+  }
+
+  function handleConfirmDelete() {
+    deletePostMutation.mutate(postId, { onSuccess: () => navigation.goBack() });
   }
 
   function handleToggleLike() {
@@ -225,6 +204,29 @@ export function PostDetailScreen({ route, navigation }: Props) {
           />
         </KeyboardAvoidingView>
       </SafeAreaView>
+      <ActionSheet
+        visible={showOptions}
+        actions={[
+          {
+            label: 'Edit',
+            onPress: () =>
+              navigation.navigate('CreatePost', { postId: post.id, initialContent: post.content }),
+          },
+          {
+            label: 'Delete',
+            destructive: true,
+            onPress: () => setConfirmDelete(true),
+          },
+        ]}
+        onCancel={() => setShowOptions(false)}
+      />
+      <ActionSheet
+        visible={confirmDelete}
+        title="Delete post?"
+        message="This cannot be undone."
+        actions={[{ label: 'Delete', destructive: true, onPress: handleConfirmDelete }]}
+        onCancel={() => setConfirmDelete(false)}
+      />
     </GradientBackground>
   );
 }
