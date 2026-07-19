@@ -1,7 +1,13 @@
 import React from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, shadow, spacing, typography } from '@/shared/theme/theme';
+import {
+  colors,
+  radius,
+  shadow,
+  spacing,
+  typography,
+} from '@/shared/theme/theme';
 
 interface InfoModalProps {
   visible: boolean;
@@ -14,11 +20,16 @@ interface InfoModalProps {
 // stays visible and what happens next.
 export function InfoModal({ visible, title, message }: InfoModalProps) {
   return (
-    <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
+    <Modal
+      visible={visible}
+      transparent
+      animationType='fade'
+      statusBarTranslucent
+    >
       <View style={styles.backdrop}>
         <View style={[styles.card, shadow.floating]}>
           <View style={styles.iconCircle}>
-            <Ionicons name="checkmark" size={32} color={colors.surface} />
+            <Ionicons name='checkmark' size={32} color={colors.surface} />
           </View>
           <Text style={styles.title}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
@@ -48,7 +59,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: colors.success,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.lg,
