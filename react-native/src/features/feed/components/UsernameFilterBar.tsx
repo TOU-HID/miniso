@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import {
   colors,
   radius,
@@ -10,11 +10,14 @@ import {
 interface UsernameFilterBarProps {
   value: string;
   onChangeText: (value: string) => void;
+  /** True while a search-triggered background fetch is in flight for the current text. */
+  loading?: boolean;
 }
 
 export function UsernameFilterBar({
   value,
   onChangeText,
+  loading,
 }: UsernameFilterBarProps) {
   return (
     <View style={styles.wrapper}>
@@ -28,8 +31,10 @@ export function UsernameFilterBar({
         autoCorrect={false}
         style={styles.input}
       />
-      {value.length > 0 ? (
-        <Pressable onPress={() => onChangeText('')} hitSlop={8}>
+      {loading ? (
+        <ActivityIndicator size="small" color={colors.accent} style={styles.trailing} />
+      ) : value.length > 0 ? (
+        <Pressable onPress={() => onChangeText('')} hitSlop={8} style={styles.trailing}>
           <Text style={styles.clear}>✕</Text>
         </Pressable>
       ) : null}
@@ -64,5 +69,6 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     paddingVertical: 0,
   },
-  clear: { color: colors.textMuted, fontSize: 16, paddingLeft: spacing.sm },
+  trailing: { marginLeft: spacing.sm },
+  clear: { color: colors.textMuted, fontSize: 16 },
 });

@@ -9,6 +9,7 @@ interface FloatingFeedHeaderProps {
   onMenuPress: () => void;
   filterValue: string;
   onFilterChange: (value: string) => void;
+  filterLoading?: boolean;
   insetsTop: number;
   collapseAnim: Animated.Value;
   isFilterHidden: boolean;
@@ -26,6 +27,7 @@ export function FloatingFeedHeader({
   onMenuPress,
   filterValue,
   onFilterChange,
+  filterLoading,
   insetsTop,
   collapseAnim,
   isFilterHidden,
@@ -69,7 +71,7 @@ export function FloatingFeedHeader({
           ],
         }}
       >
-        <UsernameFilterBar value={filterValue} onChangeText={onFilterChange} />
+        <UsernameFilterBar value={filterValue} onChangeText={onFilterChange} loading={filterLoading} />
       </Animated.View>
     </View>
   );

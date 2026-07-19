@@ -202,6 +202,7 @@ export function FeedScreen({ navigation }: Props) {
           onMenuPress={() => setDrawerOpen(true)}
           filterValue={usernameInput}
           onFilterChange={setUsernameInput}
+          filterLoading={feed.isPlaceholderData}
           insetsTop={insets.top}
           collapseAnim={collapseAnim}
           isFilterHidden={isFilterHidden}
