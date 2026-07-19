@@ -1,0 +1,17 @@
+[build]
+  command = "npm install --include=dev && npm run build:web"
+  publish = "dist"
+
+# --include=dev because Netlify sets NODE_ENV=production during the build by default,
+# which makes plain `npm install` skip devDependencies — and babel-preset-expo,
+# babel-plugin-module-resolver, and typescript (all devDependencies, since none of them
+# are needed at runtime) are required to bundle the app at all. Same class of issue as the
+# backend's Render deploy — see backend's build command for the equivalent fix there.
+
+# This app has no URL-based routing (no `linking` config on the navigator — see
+# navigationRef.ts), so there are no sub-route URLs a refresh could 404 on today. Kept as
+# a safe default in case that changes later.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
