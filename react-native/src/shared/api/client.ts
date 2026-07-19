@@ -65,8 +65,13 @@ apiClient.interceptors.response.use(
     const originalRequest = error.config as RetryableRequestConfig | undefined;
     const status = error.response?.status;
     const isRefreshCall = originalRequest?.url?.includes('/auth/refresh');
+    // A 401 here means "wrong credentials," not "session expired" — there's no session to
+    // refresh yet (the user isn't logged in), so attempting one throws its own generic
+    // "no refresh token" error and masks login's real response (e.g. "Invalid email or
+    // password") behind it.
+    const isLoginCall = originalRequest?.url?.includes('/auth/login');
 
-    if (status !== 401 || !originalRequest || originalRequest._retried) {
+    if (status !== 401 || !originalRequest || originalRequest._retried || isLoginCall) {
       return Promise.reject(error);
     }
 
