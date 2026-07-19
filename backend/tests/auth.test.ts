@@ -66,6 +66,30 @@ describe('POST /api/auth/login', () => {
 
     expect(res.status).toBe(401);
     expect(res.body.error.code).toBe('INVALID_CREDENTIALS');
+    expect(res.body.error.message).toBe('Invalid email or password');
+  });
+
+  it('rejects an unregistered email with the same message as a wrong password', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'nobody-signed-up-with-this@example.com', password: 'whatever123' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('INVALID_CREDENTIALS');
+    expect(res.body.error.message).toBe('Invalid email or password');
+  });
+
+  // A malformed (not even email-shaped) address must fail the same way as a wrong
+  // password/unregistered email — not a separate VALIDATION_ERROR from the schema layer,
+  // which would reveal that the format check happens before the credentials are checked.
+  it('rejects a malformed email with the same 401/message, not a validation error', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'not-an-email', password: 'whatever123' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('INVALID_CREDENTIALS');
+    expect(res.body.error.message).toBe('Invalid email or password');
   });
 });
 

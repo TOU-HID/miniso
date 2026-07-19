@@ -11,8 +11,12 @@ export const signupSchema = z.object({
   password: z.string().min(8, 'password must be at least 8 characters').max(72),
 });
 
+// Deliberately not .email()-validated like signup — a malformed or unregistered email
+// should fail with login()'s own "Invalid email or password" (never revealing which part
+// was wrong, or that a syntactically-invalid address was even checked against the DB),
+// not a separate VALIDATION_ERROR with a different message at the schema layer.
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email('invalid email address'),
+  email: z.string().trim().toLowerCase().min(1, 'email is required'),
   password: z.string().min(1, 'password is required'),
 });
 

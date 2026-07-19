@@ -28,6 +28,7 @@ import {
 type Props = NativeStackScreenProps<AuthStackParamList, 'Signup'>;
 
 const USERNAME_REGEX = /^[a-zA-Z0-9_]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface FieldErrors {
   username?: string;
@@ -65,7 +66,12 @@ export function SignupScreen({ navigation }: Props) {
     } else if (!USERNAME_REGEX.test(trimmedUsername)) {
       errors.username = 'Only letters, numbers, and underscores allowed';
     }
-    if (!email.trim()) errors.email = 'Email is required';
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      errors.email = 'Email is required';
+    } else if (!EMAIL_REGEX.test(trimmedEmail)) {
+      errors.email = 'Please enter a valid email address';
+    }
     if (password.length < 8)
       errors.password = 'Password must be at least 8 characters';
 
@@ -75,7 +81,7 @@ export function SignupScreen({ navigation }: Props) {
     signup.mutate(
       {
         username: trimmedUsername,
-        email: email.trim().toLowerCase(),
+        email: trimmedEmail.toLowerCase(),
         password,
       },
       { onSuccess: () => setShowConfirmation(true) },
